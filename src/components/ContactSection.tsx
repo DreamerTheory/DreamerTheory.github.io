@@ -162,18 +162,6 @@ export const ContactSection = () => {
                 >
                   Subscribe
                 </button>
-
-                <p className="text-sm text-gray-300">
-                  We only use your details to send DreamerTheory news, and you can
-                  unsubscribe anytime. See our{" "}
-                  <a
-                    href={`${import.meta.env.BASE_URL}privacy-policy/`}
-                    className="text-devil-gold underline underline-offset-2 hover:text-white"
-                  >
-                    Privacy Policy
-                  </a>
-                  .
-                </p>
               </form>
             </CardContent>
           </Card>
@@ -181,13 +169,7 @@ export const ContactSection = () => {
 
         <div className="text-center mt-16 pt-16 border-t border-devil-red-dark">
           <p className="text-gray-300">
-            © 2024 DreamerTheory. All rights reserved. ·{" "}
-            <a
-              href={`${import.meta.env.BASE_URL}privacy-policy/`}
-              className="text-devil-gold underline underline-offset-2 hover:text-white"
-            >
-              Privacy Policy
-            </a>
+            © 2024 DreamerTheory. All rights reserved.
             <span className="block mt-2 text-devil-gold italic">
               Made with ❤️ and endless mischievous imagination 😈✨
             </span>

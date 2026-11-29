@@ -25,7 +25,7 @@ export const Navigation = () => {
     <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'glass-card' : 'bg-transparent'
       }`}>
       <div className="container mx-auto px-4 sm:px-6 py-4">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2 sm:space-x-3">
             <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-2xl overflow-hidden devil-shadow animate-wiggle">
               <img
@@ -40,7 +40,7 @@ export const Navigation = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-4 lg:space-x-8">
+          <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
             <button
               onClick={() => scrollToSection('games')}
               className="text-white hover:text-devil-gold transition-colors font-semibold text-sm lg:text-base"
@@ -65,12 +65,7 @@ export const Navigation = () => {
             >
               Documentation
             </button>
-            <a
-              href={`${import.meta.env.BASE_URL}privacy-policy/`}
-              className="text-white hover:text-devil-gold transition-colors font-semibold text-sm lg:text-base"
-            >
-              Privacy
-            </a>
+
           </div>
 
           <div className="flex items-center space-x-4">
@@ -113,12 +108,6 @@ export const Navigation = () => {
               >
                 Contact
               </button>
-              <a
-                href={`${import.meta.env.BASE_URL}privacy-policy/`}
-                className="text-white hover:text-devil-gold transition-colors font-semibold text-left"
-              >
-                Privacy
-              </a>
               <Button
                 onClick={() => scrollToSection('games')}
                 className="sm:hidden mischief-button text-white font-bold py-3 px-6 rounded-full hover:bg-devil-red-dark transition-all duration-300 mt-4"
