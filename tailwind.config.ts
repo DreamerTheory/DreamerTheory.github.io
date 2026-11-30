@@ -64,17 +64,29 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				},
 				devil: {
-					red: '#B31D1D',
-					'red-dark': '#8B1515',
-					'red-darker': '#4C1D1D',
-					black: '#000000',
-					gold: '#FFD700',
-					orange: '#FFA500'
-				}
+					red: '#E0362C',
+					'red-dark': '#A8231B',
+					'red-darker': '#5A1512',
+					black: '#0D0607',
+					gold: '#FFC23D',
+					orange: '#FF8A2A'
+				},
+				ink: {
+					DEFAULT: '#120809',
+					900: '#0D0607',
+					800: '#1A0C0D',
+					700: '#241213',
+					600: '#33191A'
+				},
+				paper: {
+					DEFAULT: '#F4E7CF',
+					dark: '#E3CFA9'
+				},
+				cream: '#F7EFE4'
 			},
 			fontFamily: {
-				'orbitron': ['Orbitron', 'monospace'],
-				'inter': ['Inter', 'sans-serif']
+				'display': ['"Bricolage Grotesque"', 'Inter', 'system-ui', 'sans-serif'],
+				'inter': ['Inter', 'system-ui', 'sans-serif']
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -125,6 +137,10 @@ export default {
 						transform: 'translateY(0)'
 					}
 				},
+				'marquee': {
+					'0%': { transform: 'translateX(0)' },
+					'100%': { transform: 'translateX(-50%)' }
+				},
 				'scaleIn': {
 					'0%': {
 						opacity: '0',
@@ -145,6 +161,7 @@ export default {
 				'wiggle': 'wiggle 1s ease-in-out infinite',
 				'fadeInUp': 'fadeInUp 0.8s ease-out',
 				'scaleIn': 'scaleIn 0.6s ease-out',
+				'marquee': 'marquee 40s linear infinite',
 				'fadeInUp-delay-1': 'fadeInUp 0.8s ease-out 0.2s both',
 				'fadeInUp-delay-2': 'fadeInUp 0.8s ease-out 0.4s both',
 				'fadeInUp-delay-3': 'fadeInUp 0.8s ease-out 0.6s both'

@@ -1,35 +1,33 @@
-
-import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { ArrowDown, Star, Users, Mail, Github, Twitter } from 'lucide-react';
 import { ParticleBackground } from '@/components/ParticleBackground';
+import { Navigation } from '@/components/Navigation';
 import { HeroSection } from '@/components/HeroSection';
+import { Marquee } from '@/components/Marquee';
 import { FeaturedGames } from '@/components/FeaturedGames';
 import { PhilosophySection } from '@/components/PhilosophySection';
 import { ContactSection } from '@/components/ContactSection';
-import { Navigation } from '@/components/Navigation';
+import { Footer } from '@/components/Footer';
+import { useSpotlight } from '@/hooks/use-spotlight';
+import { LiquidGlassDefs } from '@/components/LiquidGlassDefs';
 
 const Index = () => {
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  useSpotlight();
 
   return (
-    <div className="relative min-h-screen bg-cosmic-dark overflow-x-hidden">
+    <div className="relative min-h-screen overflow-x-clip bg-ink">
+      <LiquidGlassDefs />
       <ParticleBackground />
+      <div className="grain" aria-hidden />
       <Navigation />
-      
-      <main>
-        <HeroSection scrollY={scrollY} />
+
+      <main className="relative">
+        <HeroSection />
+        <Marquee />
         <FeaturedGames />
         <PhilosophySection />
         <ContactSection />
       </main>
+
+      <Footer />
     </div>
   );
 };
