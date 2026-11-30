@@ -20,13 +20,31 @@ const Badge = ({ children, className = '' }: { children: ReactNode; className?: 
 );
 
 /**
- * Collectible-style card. The Tilt wrapper is the hover area and never moves,
- * so hovering near an edge can't flicker.
+ * Collectible-style card. The whole card is one link, so the art, the play button
+ * and the text are all clickable, not just the button at the bottom. The link and
+ * the Tilt wrapper never move, so hovering near an edge can't flicker.
  */
-const CardShell = ({ children }: { children: ReactNode }) => (
-  <Tilt max={7} className="group h-full rounded-[1.75rem]">
-    <article className="panel flex h-full flex-col overflow-clip p-3">{children}</article>
-  </Tilt>
+const CardShell = ({
+  children,
+  href,
+  label,
+  external = false,
+}: {
+  children: ReactNode;
+  href: string;
+  label: string;
+  external?: boolean;
+}) => (
+  <a
+    href={href}
+    aria-label={external ? `${label} (opens in a new tab)` : label}
+    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    className="block h-full rounded-[1.75rem]"
+  >
+    <Tilt max={7} className="group h-full rounded-[1.75rem]">
+      <article className="panel flex h-full cursor-pointer flex-col overflow-clip p-3">{children}</article>
+    </Tilt>
+  </a>
 );
 
 const CardArt = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
@@ -55,7 +73,7 @@ const CardBody = ({
 );
 
 const GameCard = ({ game, featured }: { game: Game; featured: boolean }) => (
-  <CardShell>
+  <CardShell href={game.link} label={`${game.title}: ${game.linkLabel}`} external>
     <CardArt>
       <img
         src={game.image}
@@ -92,10 +110,11 @@ const GameCard = ({ game, featured }: { game: Game; featured: boolean }) => (
             <Clock size={14} /> Playtime <span className="ml-auto font-display font-bold text-cream">{game.playtime}</span>
           </p>
         )}
-        <a href={game.link} target="_blank" rel="noopener" className="btn-primary w-full !py-3.5">
+        {/* Visual button only: the whole card is the link */}
+        <span className="btn-primary w-full !py-3.5">
           {game.linkLabel}
           <ArrowUpRight size={18} />
-        </a>
+        </span>
       </div>
     </CardBody>
   </CardShell>
@@ -103,7 +122,7 @@ const GameCard = ({ game, featured }: { game: Game; featured: boolean }) => (
 
 /** Teaser for the next, unannounced game. */
 const SecretCard = () => (
-  <CardShell>
+  <CardShell href="#contact" label="Secret project: get notified by joining the newsletter">
     <CardArt className="bg-ink-900">
       <div className="sunburst pointer-events-none absolute inset-[-40%] opacity-70 transition-transform duration-[2s] group-hover:rotate-45" aria-hidden />
       <div className="halftone pointer-events-none absolute inset-0 opacity-20" aria-hidden />
@@ -130,10 +149,10 @@ const SecretCard = () => (
       description="Our next world is still in the cauldron. Join the newsletter and you'll hear about it before anyone else."
     >
       <div className="mt-auto pt-6">
-        <a href="#contact" className="btn-ghost w-full !py-3.5">
+        <span className="btn-ghost w-full !py-3.5">
           <Bell size={16} />
           Get notified
-        </a>
+        </span>
       </div>
     </CardBody>
   </CardShell>
@@ -141,7 +160,7 @@ const SecretCard = () => (
 
 /** Points people at the YouTube devlogs. */
 const DevlogCard = () => (
-  <CardShell>
+  <CardShell href={site.socials.youtube} label="Behind the scenes: watch our devlogs on YouTube" external>
     <CardArt className="bg-devil-red">
       <div className="sunburst pointer-events-none absolute inset-[-40%] opacity-60 mix-blend-multiply" aria-hidden />
       <div className="halftone pointer-events-none absolute inset-0 opacity-40 mix-blend-multiply" aria-hidden />
@@ -162,10 +181,10 @@ const DevlogCard = () => (
       description="Follow every prototype, art pass and happy accident in our devlog series."
     >
       <div className="mt-auto pt-6">
-        <a href={site.socials.youtube} target="_blank" rel="noopener" className="btn-ghost w-full !py-3.5">
+        <span className="btn-ghost w-full !py-3.5">
           <Play size={16} className="fill-current" />
           Watch on YouTube
-        </a>
+        </span>
       </div>
     </CardBody>
   </CardShell>
