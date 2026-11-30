@@ -124,7 +124,8 @@ export const Navigation = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <a href="#games" className="btn-primary hidden !px-5 !py-2.5 text-sm sm:inline-flex">
+            {/* Hidden at md: the menu links and this button don't both fit in the pill until lg */}
+            <a href="#games" className="btn-primary hidden !px-5 !py-2.5 text-sm sm:inline-flex md:hidden lg:inline-flex">
               Our games
             </a>
             <button
